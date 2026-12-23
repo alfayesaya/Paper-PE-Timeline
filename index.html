@@ -605,6 +605,7 @@ td{font-weight:400}
 @media(max-width:700px){.tl-row{grid-template-columns:70px 1fr}}
 </style>
 <style>.field:has(>#paint),.field:has(>#color){display:none}#params:not(:has([data-k="Posisi"] option[value="NG"]:checked)) .field:has(>[data-k="Arah geser cavity"]),#params:not(:has([data-k="Posisi"] option[value="NG"]:checked)) .field:has(>[data-k="Foto pergeseran"]){display:none}</style>
+<style>.panel:has(>h2>#lm_mode),.panel:has(>#lm_filters),#labDocs,.gh:has(+#labDocs){display:none}</style>
 </head>
 <body>
 <aside class="sidebar" id="sidebar">
@@ -654,7 +655,7 @@ td{font-weight:400}
 <section id="tab-input" class="hidden"><div class="panel"><h2>Input Trial Baru</h2>
  <div class="fg">
   <div class="field"><label>Project</label><select id="proj"></select></div>
-  <div class="field"><label>Diupdate oleh</label><select id="by"><option>Yesaya</option><option>Bintang</option><option>Qohar</option><option>Munir</option><option>Habibi</option></select></div>
+  <div class="field"><label>Diupdate oleh</label><select id="by"><option>Yesaya</option><option>Dita</option><option>Erick</option></select></div>
   <div class="field"><label>Tanggal &amp; jam trial</label><input id="dt" type="datetime-local"></div>
   <div class="field"><label>Tahap</label><select id="stage"><option>Pilot 20K</option><option>PP3K</option><option>TMS</option><option value="Other Trial">Trial Lain</option></select></div>
   <div class="field"><label>Metode</label><select id="method"><option>Printing</option><option>Die Cut</option><option>Card Matcher</option><option>Folding Glue</option></select></div>
@@ -677,7 +678,7 @@ td{font-weight:400}
  <div class="field"><label>Foto hasil produk (opsional, bisa lebih dari satu)</label><input id="ph_in" type="file" accept="image/*" multiple></div>
  <div class="gh">Foto parameter mesin</div>
  <div class="fg">
-  <div class="field"><label>📟 HMI</label><input id="mp_hmi" type="file" accept="image/*" multiple></div>
+  <div class="field"><label>📟 Panel</label><input id="mp_hmi" type="file" accept="image/*" multiple></div>
   <div class="field"><label>⚡ Speed</label><input id="mp_speed" type="file" accept="image/*" multiple></div>
   <div class="field"><label>💨 Angin</label><input id="mp_angin" type="file" accept="image/*" multiple></div>
   <div class="field"><label>⚙️ Proses</label><input id="mp_proses" type="file" accept="image/*" multiple></div>
@@ -691,18 +692,18 @@ td{font-weight:400}
  <div class="panel"><h2>New project</h2>
   <div class="field"><label>Project name</label><input type="text" id="pn" placeholder="Project name"></div>
   <div class="gh">Parts of this project</div>
-  <div class="fbar"><input type="text" id="pp" placeholder="Part name"><input type="text" id="pc" placeholder="Paint colors for this part (comma-separated), e.g. Black, White"><button class="btn ghost small" id="padd" type="button">Add</button></div>
+  <div class="fbar"><input type="text" id="pp" placeholder="Part name"><input type="text" id="pc" placeholder="Market segment for this part (comma-separated), e.g. Black, White"><button class="btn ghost small" id="padd" type="button">Add</button></div>
   <div id="pcur" style="margin-top:8px"></div>
   <div class="gh">Parts from previous projects (click to add)</div><div id="plib" class="sub">None yet.</div>
   <div style="margin-top:16px"><button class="btn" id="psave" type="button">Save project</button> <span id="pmsg" class="sub"></span></div>
  </div>
- <div class="panel" style="margin-top:16px"><h2>Import Decoplan (project &amp; part reference)</h2>
-  <div class="sub">Excel/CSV file with columns Project ID, Job Flow, Position, Face (part name), method (BOOK MASK / PAD PRINT), Number Process, and Color. Projects, parts, positions, paint colors and the pad-count reference are created automatically. Re-importing the same project does not overwrite: rows with the same position are updated and new positions are added. Imported data can be edited with the Edit buttons in the project list.</div>
-  <div class="fbar" style="margin-top:10px"><button class="btn" id="dpbtn" type="button">Import Decoplan</button><input type="file" id="dpf" accept=".xlsx,.csv" hidden><span id="dpmsg" class="sub"></span></div></div>
- <div class="panel" style="margin-top:16px"><h2>Paint Colors per Part</h2>
+ <div class="panel" style="margin-top:16px"><h2>Import Part Spec (project &amp; part reference)</h2>
+  <div class="sub">Excel/CSV file with columns Project ID, Job Flow, Position, Face (part name), method (BOOK MASK / PAD PRINT), Number Process, and Color. Projects, parts, positions, market segment and the pad-count reference are created automatically. Re-importing the same project does not overwrite: rows with the same position are updated and new positions are added. Imported data can be edited with the Edit buttons in the project list.</div>
+  <div class="fbar" style="margin-top:10px"><button class="btn" id="dpbtn" type="button">Import Part Spec</button><input type="file" id="dpf" accept=".xlsx,.csv" hidden><span id="dpmsg" class="sub"></span></div></div>
+ <div class="panel" style="margin-top:16px"><h2>Market Segment</h2>
   <div class="field"><label>Project</label><select id="cp"></select></div>
   <div id="cpBox" class="fg"></div>
-  <button class="btn" id="csave" type="button">Save paint colors</button> <span id="cmsg" class="sub"></span></div>
+  <button class="btn" id="csave" type="button">Save market segment</button> <span id="cmsg" class="sub"></span></div>
  <div class="panel" style="margin-top:16px"><h2>Project Release Data</h2>
   <div class="fg"><div class="field"><label>Project</label><select id="rp"></select></div>
   <div class="field"><label>Release target</label><input type="date" id="rt"></div>
@@ -719,7 +720,7 @@ td{font-weight:400}
  <div class="field"><label>Projects for full report</label><select id="xp"></select></div></div>
  <div class="fbar"><button class="btn" id="xm" type="button">Meeting Summary (date above)</button><button class="btn ghost" id="xr" type="button">Project Report (start–end)</button></div>
  <div class="sub" style="margin-top:8px">These two buttons are not affected by the filters at the top of the page.</div></div>
- <div class="panel" style="margin-bottom:16px"><h2>Decoplan Reference vs Trial Results (PP3K release reference)</h2><div class="ov stk" id="dplan"></div></div>
+ <div class="panel" style="margin-bottom:16px"><h2>Part Spec Reference vs Trial Results (PP3K release reference)</h2><div class="ov stk" id="dplan"></div></div>
  <div class="panel" style="margin-bottom:16px"><h2>Project Schedule (PA-based milestones)</h2><div class="ov stk" id="sch"></div></div>
  <div class="panel" style="margin-bottom:16px"><h2>Trial Progress per Part (first trial to OK)</h2><div class="ov stk" id="prog"></div></div>
  <div class="panel" style="margin-bottom:16px"><h2>Lab Test Results per Project</h2><div class="ov stk" id="labsum"></div></div>
@@ -756,7 +757,7 @@ td{font-weight:400}
 <button class="btn" id="lm_save" type="button">Save fixture dan JIG OK</button> <button class="btn ghost hidden" id="lm_cancel" type="button">Cancel edit</button> <span id="lm_msg" class="sub"></span>
 </div>
 <div class="panel"><h2>Fixture dan JIG OK</h2><div id="lm_filters"></div><button class="btn" id="lm_x" type="button" style="margin-bottom:14px">Export Fixture dan JIG OK (Excel)</button><div class="ov stk" id="lm_list"></div></div>
-<div class="panel"><h2>Decoration Completeness &amp; Tools Readiness</h2>
+<div class="panel"><h2>Tools Readiness</h2>
 <div class="fg"><div class="field"><label>Project</label><select id="lp"></select></div><div class="field"><label>Stage</label><select id="ls"><option>Pilot 20K</option><option>PP3K</option><option>TMS</option><option>Other Trial</option></select></div></div>
 <div id="labBox"></div>
 <div class="gh">Lab Document Photos (for the selected project &amp; stage)</div><div id="labDocs"></div>
@@ -860,7 +861,7 @@ function renderProj(){
  document.querySelectorAll("#pcur button").forEach(function(b){b.onclick=function(){delete newColors[newParts[+b.dataset.i]];newParts.splice(+b.dataset.i,1);renderProj()}});
  var l=libParts();$("plib").innerHTML=l.length?l.map(function(x){return "<button class=\"chip add\" data-p=\""+esc(x)+"\">＋ "+esc(x)+(libColors(x).length?" ("+esc(libColors(x).join(", "))+")":"")+"</button>"}).join(""):"None yet.";
  document.querySelectorAll("#plib button").forEach(function(b){b.onclick=function(){newParts.push(b.dataset.p);var c=libColors(b.dataset.p);if(c.length)newColors[b.dataset.p]=c;renderProj()}});
- $("plist").innerHTML=projs.map(function(p){return "<div class=hot-row style=\"margin-bottom:8px;display:block\"><b>"+esc(p.name)+"</b><div class=sub>"+esc(p.parts.join(", ")||"-")+"</div><div class=sub>Release: "+esc(p.rs)+" · Target "+fd(p.rt)+" · Actual "+fd(p.rd)+"</div><div class=sub>Decoplan: "+planOf(p.name).length+" rows</div></div>"}).join("")||"<span class=sub>No projects yet.</span>"}
+ $("plist").innerHTML=projs.map(function(p){return "<div class=hot-row style=\"margin-bottom:8px;display:block\"><b>"+esc(p.name)+"</b><div class=sub>"+esc(p.parts.join(", ")||"-")+"</div><div class=sub>Release: "+esc(p.rs)+" · Target "+fd(p.rt)+" · Actual "+fd(p.rd)+"</div><div class=sub>Part Spec: "+planOf(p.name).length+" rows</div></div>"}).join("")||"<span class=sub>No projects yet.</span>"}
 $("padd").onclick=function(){var v=$("pp").value.trim();if(v&&newParts.indexOf(v)<0){newParts.push(v);var cl=$("pc").value.split(",").map(function(x){return x.trim()}).filter(Boolean);if(cl.length)newColors[v]=cl}$("pp").value="";$("pc").value="";renderProj()};
 $("psave").onclick=async function(){var n=$("pn").value.trim();if(!n){$("pmsg").textContent="Enter a project name.";return}
  if(projs.some(function(p){return p.name.toLowerCase()==n.toLowerCase()})){$("pmsg").textContent="Project name already exists.";return}
@@ -898,14 +899,14 @@ function rData(){var f=filtered(),s=summary(f),pg=progress(f),sc=schedule();rend
  $("log").innerHTML=f.length?"<table><tr><th>Trial time</th><th>Project</th><th>Stage</th><th>Method / Part</th><th>Trial</th><th>Machine</th><th>Qty / NG</th><th>Paint color / result</th><th>Result</th><th>Issue &amp; action</th><th>By</th><th>Product photos</th><th>Machine photos</th></tr>"+f.map(function(x){
   return "<tr class=clk data-id=\""+esc(x.id)+"\"><td>"+fmt(T(x))+"</td><td>"+esc(x.project)+"</td><td>"+esc(x.stage)+"</td><td>"+esc(x.method)+"<div class=sub>"+esc(x.pos)+"</div></td><td>T"+(x.no||1)+"</td><td>"+esc(x.mc)+"</td><td>"+x.qty+" / "+x.ng+"</td><td>"+esc(x.paint||"-")+"<div class=sub>"+esc(x.color||"-")+"</div></td><td><span class=\"pill "+x.res+"\">"+x.res+"</span></td><td>"+(x.cat&&x.cat!="No issue"?"<b>"+esc(x.cat)+"</b> "+esc(x.issue):"-")+(x.act?"<div class=sub>Action: "+esc(x.act)+"</div>":"")+"</td><td>"+esc(x.by)+"</td><td>"+(x.photos||[]).map(function(u){return "<img class=table-thumb data-zoom=\""+esc(u)+"\" src=\""+esc(u)+"\">"}).join(" ")+"</td><td>"+mpThumbs(x)+"</td></tr>"}).join("")+"</table>":"<div class=sub>No data yet.</div>";labelT("sch");labelT("prog");labelT("sum");labelT("log")}
 function labelT(id){document.querySelectorAll("#"+id+" table").forEach(function(t){var h=Array.from(t.rows[0].cells).map(function(c){return c.textContent});Array.from(t.rows).slice(1).forEach(function(r){Array.from(r.cells).forEach(function(c,i){c.setAttribute("data-l",h[i]||"")})})})}
-var CAT=[["p","Product Photos"],["hmi","Machine Parameters – HMI"],["speed","Machine Parameters – Speed"],["angin","Machine Parameters – Air"],["proses","Machine Parameters – Process"]];
-var MPK=[["hmi","HMI"],["speed","Speed"],["angin","Air"],["proses","Process"]];
+var CAT=[["p","Product Photos"],["hmi","Machine Parameters – Panel"],["speed","Machine Parameters – Speed"],["angin","Machine Parameters – Air"],["proses","Machine Parameters – Process"]];
+var MPK=[["hmi","Panel"],["speed","Speed"],["angin","Air"],["proses","Process"]];
 function photosOf(x,c){return c=="p"?(x.photos||[]):((x.mp||{})[c]||[])}
 function mpThumbs(x){return MPK.filter(function(k){return photosOf(x,k[0]).length}).map(function(k){return "<div class=sub>"+k[1]+"</div>"+photosOf(x,k[0]).map(function(u){return "<img class=table-thumb title=\""+k[1]+"\" data-zoom=\""+esc(u)+"\" src=\""+esc(u)+"\">"}).join(" ")}).join("")||"-"}
 function rGal(){var g={};filtered().forEach(function(x){CAT.forEach(function(c){photosOf(x,c[0]).forEach(function(u){var k=(x.project||"-")+"||"+iso(T(x)),o=g[k]=g[k]||{p:x.project||"-",d:T(x),c:{}};(o.c[c[0]]=o.c[c[0]]||[]).push({u:u,t:x.method+" · "+x.pos+" · T"+(x.no||1)+" · "+x.res+" · "+new Date(T(x)).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"})})})})});
  var ks=Object.keys(g).sort();$("gal").innerHTML=ks.length?ks.map(function(k){var o=g[k];return "<div class=gh>"+esc(o.p)+" · "+day(o.d)+"</div>"+CAT.filter(function(c){return o.c[c[0]]}).map(function(c){return "<div class=sub style=\"margin:8px 0\">"+c[1]+"</div><div class=gallery-grid>"+o.c[c[0]].map(function(i){return "<div class=photo-card><img class=gimg data-zoom=\""+esc(i.u)+"\" src=\""+esc(i.u)+"\"><div class=cap>"+esc(i.t)+"</div></div>"}).join("")+"</div>"}).join("")}).join(""):"<div class=sub>No photos yet.</div>"}
 /* Detail & Edit trial */
-var BYS=["Yesaya","Bintang","Qohar","Munir","Habibi"],ed=null;
+var BYS=["Yesaya","Dita","Erick"],ed=null;
 function allParts(){var u=[];projs.forEach(function(p){p.parts.forEach(function(x){if(u.indexOf(x)<0)u.push(x)})});return u}
 function selOpts(list,cur){var l=list.slice();if(cur&&l.indexOf(cur)<0)l.push(cur);return l.map(function(x){return "<option"+(x==cur?" selected":"")+">"+esc(x)+"</option>"}).join("")}
 function openModal(h){$("mbody").innerHTML=h;$("modal").classList.add("open")}
@@ -987,7 +988,7 @@ function fillCol(){var p=projs.filter(function(x){return x.name==$("cp").value})
 $("cp").onchange=fillCol;
 $("csave").onclick=async function(){var p=projs.filter(function(x){return x.name==$("cp").value})[0];if(!p){$("cmsg").textContent="Select a project first.";return}
  var co={};document.querySelectorAll(".cpi").forEach(function(i){var l=i.value.split(",").map(function(x){return x.trim()}).filter(Boolean);if(l.length)co[i.dataset.p]=l});
- try{await api("PATCH","projects",{colors:co},"?id=eq."+p.id);last.p="";await loadP();fillCol();$("cmsg").textContent="Saved ✓";toast("Paint colors saved")}catch(e){$("cmsg").textContent="Failed: "+e.message.slice(0,140)}};
+ try{await api("PATCH","projects",{colors:co},"?id=eq."+p.id);last.p="";await loadP();fillCol();$("cmsg").textContent="Saved ✓";toast("Market segment saved")}catch(e){$("cmsg").textContent="Failed: "+e.message.slice(0,140)}};
 function rLabDocs(){$("labDocs").innerHTML=workDocs.map(function(u,i){return "<span style=\"display:inline-block;position:relative;margin:2px 8px 6px 0\"><img class=table-thumb data-zoom=\""+esc(u)+"\" src=\""+esc(u)+"\"><button type=button class=chip style=\"position:absolute;top:-6px;right:-6px;padding:0 6px\" data-rmd=\""+i+"\">✕</button></span>"}).join("")||"<span class=sub>No document photos yet.</span>"}
 $("labDocs").addEventListener("click",function(e){var t=e.target;if(t.dataset&&t.dataset.rmd){workDocs.splice(+t.dataset.rmd,1);rLabDocs()}});
 async function labDocSheet(wb,proj){var d=secs.filter(function(y){return y.project==proj&&y.section=="lab_docs"&&y.rows.length&&stOK(y.stage)});if(!d.length)return;
@@ -997,7 +998,7 @@ async function labDocSheet(wb,proj){var d=secs.filter(function(y){return y.proje
    for(var j=0;j<ch.length;j++){try{var im=await imgBuf(ch[j]),sc=Math.min(170/im.w,190/im.h),id=wb.addImage({buffer:im.buf,extension:"jpeg"});ws.addImage(id,{tl:{col:1+j+.05,row:r-1+.05},ext:{width:im.w*sc,height:im.h*sc}})}catch(e){put(ws,r,2+j,2+j,ch[j],{sz:8})}}
    r++}r++}}
 
-/* Decoplan (acuan) */
+/* Part Spec (acuan) */
 function en(s){return String(s==null?"":s).replace(/\s*\/\s*[^\/()]*[\u3000-\u9fff\uff00-\uffef][^\/()]*/g,function(m){return /\s$/.test(m)?" ":""}).replace(/\s+/g," ").trim()}
 function mapM(s){return /print/i.test(s)&&!/pad/i.test(s)?"Printing":/die/i.test(s)?"Die Cut":/strip/i.test(s)?"Card Matcher":/fold|glu/i.test(s)?"Folding Glue":String(s||"").trim()}
 function planOf(name){var x=secs.filter(function(y){return y.project==name&&y.section=="decoplan"})[0];return x?x.rows.map(function(r){return {job:r[0],pos:r[1],part:r[2],method:r[3],proc:r[4],color:r[5]}}):[]}
@@ -1022,12 +1023,12 @@ $("dpf").onchange=async function(){var f=this.files[0];this.value="";if(!f)retur
  try{var R=null;if(/\.csv$/i.test(f.name)){R=parseCSV((await f.text()).replace(/^\ufeff/,""))}
   else{var wb=new ExcelJS.Workbook();await wb.xlsx.load(await f.arrayBuffer());wb.eachSheet(function(ws){if(R)return;var a=[];ws.eachRow({includeEmpty:false},function(row){var r=[];for(var c=1;c<=ws.columnCount;c++)r.push(cellText(row.getCell(c).value));a.push(r)});if(parsePlan(a))R=a})}
   var L=R&&parsePlan(R);if(!L||!L.length){$("dpmsg").textContent="Format not recognized. Required columns: Project ID, Position, Face/Part, Number Process, Color.";return}
-  $("dpmsg").textContent=await importPlan(L);toast("Decoplan imported")}catch(e){$("dpmsg").textContent="Import failed: "+e.message.slice(0,140)}};
+  $("dpmsg").textContent=await importPlan(L);toast("Part Spec imported")}catch(e){$("dpmsg").textContent="Import failed: "+e.message.slice(0,140)}};
 function planSync(fromPart){var pn=$("proj").value,ps=$("pos").value,pl=planOf(pn).filter(function(x){return en(x.part)==ps}),box=$("planRef");
  if(!pl.length){box.innerHTML="";return}
  if(fromPart){var ms=Array.from(new Set(pl.map(function(x){return x.method})));if(ms.length==1&&PAR[ms[0]]&&$("method").value!=ms[0]){$("method").value=ms[0];setMethod();suggestNo()}}
  var pt=$("paint").value.trim().toLowerCase(),mt=pl.filter(function(x){return en(x.color).toLowerCase()==pt})[0]||(pl.length==1?pl[0]:null);
- box.innerHTML="Decoplan reference: "+pl.map(function(x){return "<span class=chip style=\""+(mt===x?"background:var(--green-soft);color:#1f9d63":"")+"\">J"+esc(x.job)+" · "+esc(en(x.pos))+" · "+esc(x.method)+(x.method=="__pad"&&x.proc?" · Pads "+esc(x.proc)+"×":"")+" · "+esc(en(x.color))+"</span>"}).join("");
+ box.innerHTML="Part Spec reference: "+pl.map(function(x){return "<span class=chip style=\""+(mt===x?"background:var(--green-soft);color:#1f9d63":"")+"\">J"+esc(x.job)+" · "+esc(en(x.pos))+" · "+esc(x.method)+(x.method=="__pad"&&x.proc?" · Pads "+esc(x.proc)+"×":"")+" · "+esc(en(x.color))+"</span>"}).join("");
  if(mt&&$("method").value=="Folding Glue"&&mt.proc){var tf=document.querySelector("#params [data-k=\"Number of pads (times)\"]");if(tf&&!tf.value)tf.value=mt.proc}}
 $("paint").oninput=$("paint").onchange=function(){planSync(false)};
 function planCmp(names){var out=[];projs.forEach(function(p){if(names&&names.indexOf(p.name)<0)return;var pl=planOf(p.name).sort(function(a,b){return (Number(a.job)||0)-(Number(b.job)||0)});
@@ -1037,8 +1038,8 @@ function planCmp(names){var out=[];projs.forEach(function(p){if(names&&names.ind
   if(l){var bad=[];if(x.method=="__pad"&&x.proc&&String(ta).trim()!=String(x.proc).trim())bad.push("Pads "+(ta||"empty")+" (reference "+x.proc+")");if(!many&&cn&&String(l.paint||"").toLowerCase()!=cn)bad.push("Paint: "+(l.paint||"empty"));kes=bad.length?bad.join("; "):"Matches"}
   out.push({project:p.name,x:x,n:tr.length,l:l,ok:ok,ta:ta,pa:l?l.paint||"":"",kes:kes,st:!l?"Not trialed yet":(ok?"OK":l.res)+" · "+l.stage+" T"+(l.no||1)})})});return out}
 function renderPlanCmp(){var pc=planCmp($("fp").value?[$("fp").value]:null);
- $("dplan").innerHTML=pc.length?"<table><tr><th>Project</th><th>Job</th><th>Position / Part</th><th>Method</th><th>Pads (reference)</th><th>Color (reference)</th><th>Trials</th><th>Last status</th><th>Actual pads</th><th>Actual paint</th><th>Compliance</th></tr>"+pc.map(function(o){var x=o.x;return "<tr><td>"+esc(o.project)+"</td><td>"+esc(x.job)+"</td><td><b>"+esc(en(x.part))+"</b><div class=sub>"+esc(en(x.pos))+"</div></td><td>"+esc(x.method)+"</td><td>"+(x.method=="__pad"&&x.proc?esc(x.proc)+"×":"-")+"</td><td>"+esc(en(x.color))+"</td><td>"+o.n+"</td><td><span class=\"pill "+(!o.l?"":o.ok?"Pass":o.l.res)+"\">"+esc(o.st)+"</span></td><td>"+(o.ta?esc(o.ta)+"×":"-")+"</td><td>"+esc(o.pa||"-")+"</td><td>"+esc(o.kes)+"</td></tr>"}).join("")+"</table>":"<div class=sub>No Decoplan data yet. Import it from the Project tab.</div>";labelT("dplan")}
-function fillPlan(ws,pc){widths(ws,[2.6,5,16,10,28,28,12,14,26,10,26,12,18,32]);put(ws,1,2,10,"Decoplan – PP3K Trial Release Reference",{b:true,sz:13,fill:BLUE});
+ $("dplan").innerHTML=pc.length?"<table><tr><th>Project</th><th>Job</th><th>Position / Part</th><th>Method</th><th>Pads (reference)</th><th>Color (reference)</th><th>Trials</th><th>Last status</th><th>Actual pads</th><th>Actual paint</th><th>Compliance</th></tr>"+pc.map(function(o){var x=o.x;return "<tr><td>"+esc(o.project)+"</td><td>"+esc(x.job)+"</td><td><b>"+esc(en(x.part))+"</b><div class=sub>"+esc(en(x.pos))+"</div></td><td>"+esc(x.method)+"</td><td>"+(x.method=="__pad"&&x.proc?esc(x.proc)+"×":"-")+"</td><td>"+esc(en(x.color))+"</td><td>"+o.n+"</td><td><span class=\"pill "+(!o.l?"":o.ok?"Pass":o.l.res)+"\">"+esc(o.st)+"</span></td><td>"+(o.ta?esc(o.ta)+"×":"-")+"</td><td>"+esc(o.pa||"-")+"</td><td>"+esc(o.kes)+"</td></tr>"}).join("")+"</table>":"<div class=sub>No Part Spec data yet. Import it from the Project tab.</div>";labelT("dplan")}
+function fillPlan(ws,pc){widths(ws,[2.6,5,16,10,28,28,12,14,26,10,26,12,18,32]);put(ws,1,2,10,"Part Spec – PP3K Trial Release Reference",{b:true,sz:13,fill:BLUE});
  ["No","Project","Job Flow","Position","Part","Method","Number Process (Pads)","Color (Reference)","Trials","Last Status","Actual Pads","Actual Paint","Compliance"].forEach(function(h,i){put(ws,3,2+i,2+i,h,{b:true,bd:true,fill:GREY,h:"center"})});
  pc.forEach(function(o,i){var x=o.x,r=4+i;[i+1,o.project,x.job,x.pos,x.part,x.method,x.method=="__pad"&&x.proc?x.proc:"-",x.color,o.n,o.st,o.ta||"-",o.pa||"-",o.kes].forEach(function(a,j){put(ws,r,2+j,2+j,a,{bd:true,h:j==0||j==2||j==5||j==6||j==8||j==10?"center":"left"})});
   ws.getCell(r,11).font={name:"Arial",size:10,bold:true,color:{argb:!o.l?"FF888888":o.ok?"FF1F9D63":"FFD6405A"}}})}
@@ -1046,7 +1047,7 @@ function fillPlan(ws,pc){widths(ws,[2.6,5,16,10,28,28,12,14,26,10,26,12,18,32]);
 function dl(name,data){var a=document.createElement("a"),u=URL.createObjectURL(new Blob([data],{type:"application/octet-stream"}));a.href=u;a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove()},500)}
 var SEC={completeness:{t:"Received Decoration Completeness",c:["Item Name","Received Date","Qty","Status","Remark"],d:["Reference Sample","Engineering Sample","SAS Sample","Deco Plan","Standard Operating Procedure (SOP)","Paint / Ink","Die Cut Tool","Folding Fixtures","Printing Plates","3D Design Fixtures","CAD file Artwork","Reference Plastic Part"].map(function(x){return [x]})},
 spray_tools:{t:"Spray First Set Tools Readiness",c:["Tools","Position","Copy Date","Qty","Status","Remark"],d:[]},
-pad_tools:{t:"Paper First Set Tool Readiness",c:["Method","Position","Copy Date","Qty","Status","Remark"],d:[]}};
+pad_tools:{t:"Tools Readiness",c:["Method","Position","Copy Date","Qty","Status","Remark"],d:[]}};
 var secs=[],work={},workKey="";
 async function loadS(){var a=await api("GET","sections",null,"?select=*"),k=JSON.stringify(a);if(k==last.s)return;last.s=k;secs=a;secs.forEach(function(y){if(y.stage=="Trial Lain")y.stage="Other Trial"});if(cur=="lab"&&!workKey)rLab()}
 
@@ -1056,7 +1057,7 @@ function secRows(p,s,k){var x=secs.filter(function(y){return y.project==p&&y.sta
 function rLab(force){var p=$("lp").value,s=$("ls").value,key=p+"|"+s;
  if(!p){$("labBox").innerHTML="<div class=sub>Create a project first in the Project tab.</div>";return}
  if(force||key!=workKey){workKey=key;work={};Object.keys(SEC).forEach(function(k){work[k]=secRows(p,s,k)});var dx=secs.filter(function(y){return y.project==p&&y.stage==s&&y.section=="lab_docs"})[0];workDocs=dx?dx.rows.map(function(r){return r[0]}):[]}
- rLabDocs();$("labBox").innerHTML=Object.keys(SEC).map(function(k){var S=SEC[k];return "<div class=gh>"+S.t+"</div><div class=\"ov stk\"><table><tr><th>No</th>"+S.c.map(function(c){return "<th>"+c+"</th>"}).join("")+"<th></th></tr>"+work[k].map(function(r,i){return "<tr><td data-l=No>"+(i+1)+"</td>"+r.map(function(v,j){return "<td data-l=\""+S.c[j]+"\"><input type=text class=si"+(S.c[j]=="Result"?" list=resl":"")+" data-k=\""+k+"\" data-i=\""+i+"\" data-j=\""+j+"\" value=\""+esc(v)+"\"></td>"}).join("")+"<td><button type=button class=chip data-del=\""+k+"|"+i+"\">✕</button></td></tr>"}).join("")+"</table></div><button type=button class=\"btn ghost small\" data-add=\""+k+"\">＋ Row</button>"}).join("")}
+ rLabDocs();$("labBox").innerHTML=["pad_tools"].map(function(k){var S=SEC[k];return "<div class=gh>"+S.t+"</div><div class=\"ov stk\"><table><tr><th>No</th>"+S.c.map(function(c){return "<th>"+c+"</th>"}).join("")+"<th></th></tr>"+work[k].map(function(r,i){return "<tr><td data-l=No>"+(i+1)+"</td>"+r.map(function(v,j){return "<td data-l=\""+S.c[j]+"\"><input type=text class=si"+(S.c[j]=="Result"?" list=resl":"")+" data-k=\""+k+"\" data-i=\""+i+"\" data-j=\""+j+"\" value=\""+esc(v)+"\"></td>"}).join("")+"<td><button type=button class=chip data-del=\""+k+"|"+i+"\">✕</button></td></tr>"}).join("")+"</table></div><button type=button class=\"btn ghost small\" data-add=\""+k+"\">＋ Row</button>"}).join("")}
 $("labBox").addEventListener("input",function(e){var t=e.target;if(t.classList.contains("si"))work[t.dataset.k][+t.dataset.i][+t.dataset.j]=t.value});
 $("labBox").addEventListener("click",function(e){var t=e.target;if(t.dataset.add){work[t.dataset.add].push(SEC[t.dataset.add].c.map(function(){return ""}));rLab()}if(t.dataset.del){var a=t.dataset.del.split("|");work[a[0]].splice(+a[1],1);rLab()}});
 $("lp").onchange=$("ls").onchange=function(){rLab()};
@@ -1137,7 +1138,7 @@ function stageSheet(wb,proj,stage,f,sc){
  Object.keys(sc).filter(function(k){return k.indexOf("::")>0}).sort().forEach(function(k){var bb=k.split("::"),S=SEC[bb[0]];if(S&&sc[k].length)tbl(S.t+" – Part: "+bb[1],S.c,sc[k],bb[0]=="completeness"?SP.completeness:SP.tools)});
  if(f.length){var pm={};f.forEach(function(x){var k=x.method+"|"+x.pos;pm[k]=pm[k]||{m:x.method,p:x.pos,mc:[],n:0};pm[k].n++;if(x.mc&&pm[k].mc.indexOf(x.mc)<0)pm[k].mc.push(x.mc)});
   tbl("Decoration Method",["Part Name","Position","Plan","Actual","Remark"],Object.keys(pm).map(function(k){var o=pm[k];return [o.m,o.p,o.m,o.m,"Machine "+(o.mc.join(", ")||"-")+" · "+o.n+" trial"]}),SP.method)}
- if(stage=="PP3K"){var pl=planOf(proj);if(pl.length)tbl("Decoplan (PP3K Release Reference)",["Position","Part","Method","Pads","Color (Reference)"],pl.sort(function(a,b){return (Number(a.job)||0)-(Number(b.job)||0)}).map(function(x){return ["J"+x.job+" · "+en(x.pos),en(x.part),x.method,x.method=="__pad"&&x.proc?x.proc+"×":"-",x.color]}),[[3,4],[5,9],[10,10],[11,11],[12,13]])}
+ if(stage=="PP3K"){var pl=planOf(proj);if(pl.length)tbl("Part Spec (PP3K Release Reference)",["Position","Part","Method","Pads","Color (Reference)"],pl.sort(function(a,b){return (Number(a.job)||0)-(Number(b.job)||0)}).map(function(x){return ["J"+x.job+" · "+en(x.pos),en(x.part),x.method,x.method=="__pad"&&x.proc?x.proc+"×":"-",x.color]}),[[3,4],[5,9],[10,10],[11,11],[12,13]])}
  if(sc.spray_tools)tbl(SEC.spray_tools.t,SEC.spray_tools.c,sc.spray_tools,SP.tools);
  if(sc.pad_tools)tbl(SEC.pad_tools.t,SEC.pad_tools.c,sc.pad_tools,SP.tools);
  put(ws,r,2,15,"2. "+stage+" Parameters",{b:true});r++;
@@ -1181,7 +1182,7 @@ async function attachSheet(wb,proj,f){var ph=f.filter(function(x){return CAT.som
   r++}}
 function fillSummary(sm,f){var pg=progress(f);widths(sm,[2.6,5,22,9,12,22,9,38,12,9,12,10,7,7,20,32,48,10,24]);
  put(sm,1,2,10,"Trial Results Summary per Part (first trial to OK)",{b:true,sz:13,fill:BLUE});
- ["No","Project","Stage","Method","Part","Trials","Trial History","Final Result","OK at trial #","OK Date","OK Machine","Qty OK","NG OK","Paint Color · OK Result","Issues before OK","OK Parameters","By","OK Photos (Product/HMI/Speed/Air/Process)"].forEach(function(h,i){put(sm,3,2+i,2+i,h,{b:true,bd:true,fill:GREY,h:"center"})});
+ ["No","Project","Stage","Method","Part","Trials","Trial History","Final Result","OK at trial #","OK Date","OK Machine","Qty OK","NG OK","Paint Color · OK Result","Issues before OK","OK Parameters","By","OK Photos (Product/Panel/Speed/Air/Process)"].forEach(function(h,i){put(sm,3,2+i,2+i,h,{b:true,bd:true,fill:GREY,h:"center"})});
  pg.forEach(function(o,i){var ok=o.ok,r=4+i,kd=Array.from(new Set(o.t.filter(function(x){return x.res!="Pass"&&x.cat&&x.cat!="No issue"}).map(function(x){return "T"+(x.no||1)+": "+x.cat}))).join("; ");
   var v=[i+1,o.project,o.stage,o.method,o.pos,o.n,o.hist,o.final,ok?"T"+(ok.no||1):"-",ok?day(T(ok)):"-",ok?ok.mc:"",ok?ok.qty:"",ok?ok.ng:"",ok?(ok.paint?ok.paint+" · ":"")+(ok.color||""):"",kd||"-",ok?Object.keys(ok.params||{}).map(function(k){return k+": "+ok.params[k]}).join("; "):"",ok?ok.by:o.t[o.t.length-1].by,ok?CAT.map(function(c){return photosOf(ok,c[0]).length}).join(" / "):"-"];
   v.forEach(function(a,j){put(sm,r,2+j,2+j,a,{bd:true,h:j==0||j==5||j>=8&&j<=12?"center":"left"})});
@@ -1196,7 +1197,7 @@ async function buildReport(f,fname,b){f=f.filter(function(x){return stOK(x.stage
   put(cv,7,2,2,"Total trials",{b:true});put(cv,7,3,3,":");put(cv,7,4,8,f.length+" trial");
   put(cv,10,2,2,"Prepared by",{b:true,bd:true,fill:GREY,h:"center"});put(cv,10,4,8,"Approved by",{b:true,bd:true,fill:GREY,h:"center"});
   put(cv,11,2,2,"PE PAPER",{bd:true,h:"center"});["Engineering Director","Production","Production","QA","Production Director"].forEach(function(t,i){put(cv,11,4+i,4+i,t,{bd:true,h:"center"})});
-  cv.getRow(11).height=80;[2,4,5,6,7,8].forEach(function(ci){cv.getCell(11,ci).alignment={vertical:"bottom",horizontal:"center",wrapText:true}});var sm=wb.addWorksheet("Summary Trial",{views:[{showGridLines:false}]}),jr=wb.addWorksheet("Schedule & Release",{views:[{showGridLines:false}]});var pcs=planCmp(pr),dp=pcs.length?wb.addWorksheet("Decoplan (Reference)",{views:[{showGridLines:false}]}):null;
+  cv.getRow(11).height=80;[2,4,5,6,7,8].forEach(function(ci){cv.getCell(11,ci).alignment={vertical:"bottom",horizontal:"center",wrapText:true}});var sm=wb.addWorksheet("Summary Trial",{views:[{showGridLines:false}]}),jr=wb.addWorksheet("Schedule & Release",{views:[{showGridLines:false}]});var pcs=planCmp(pr),dp=pcs.length?wb.addWorksheet("Part Spec (Reference)",{views:[{showGridLines:false}]}):null;
   for(var p of pr){var fp=f.filter(function(x){return (x.project||"-")==p});
    for(var s of STAGES){if(!stOK(s))continue;var fs=fp.filter(function(x){return x.stage==s}),sc={};secs.filter(function(y){return y.project==p&&y.stage==s}).forEach(function(y){if(y.section=="lab_results"&&!(y.rows||[]).length)return;sc[y.section]=y.rows});
     if(fs.length||Object.keys(sc).length)stageSheet(wb,p,s,fs,sc)}
@@ -1351,7 +1352,7 @@ function weeklyHtml(D){
   if(p.lab.length)o+="<h3>3. Lab test results</h3><table><tr><th>Stage</th><th>Part</th><th>Method</th><th>Qty</th><th>Result</th></tr>"+p.lab.map(function(r){return "<tr><td class=c>"+h(r.stage)+"</td><td>"+h(r.part)+"</td><td>"+h(r.method)+(r.desc?"<br><span class=mut>"+h(r.desc)+"</span>":"")+"</td><td class=c>"+r.qty+"</td><td class=\"c "+cls(r.res)+"\">"+h(r.res)+"</td></tr>"}).join("")+"</table>"+strip(p.lab.map(function(r){return {d:r.photo,cap:r.part+" · "+r.method+" · "+r.res}}));
   if(p.limits&&p.limits.length)o+="<h3>4. Fixture dan JIG OK (position & color)</h3><table><tr><th>Stage</th><th>Part</th><th>Position</th><th>Color</th><th>Description</th></tr>"+p.limits.map(function(r){return "<tr><td class=c>"+h(r.stage)+"</td><td>"+h(r.part)+"</td><td>"+h(r.pos)+"</td><td>"+h(r.color)+"</td><td>"+h(r.note||"-")+"</td></tr>"}).join("")+"</table>"+strip(p.limits.map(function(r){return {d:r.photo,cap:r.part+" · "+r.pos+" · "+r.color}}));
   if(p.readiness&&p.readiness.length)o+="<h3>5. Decoration completeness & tools readiness</h3>"+p.readiness.map(function(g){return "<h4 style=\"margin:14px 0 4px;color:#864ea9\">"+h(g.stage)+"</h4>"+g.sections.map(function(s){return "<table><tr><th colspan="+s.cols.length+" style=\"text-align:left\">"+h(s.title)+"</th></tr><tr>"+s.cols.map(function(c){return "<th style=\"background:#9a82bb\">"+h(c)+"</th>"}).join("")+"</tr>"+s.rows.map(function(rw){return "<tr>"+rw.map(function(v){return "<td>"+h(v)+"</td>"}).join("")+"</tr>"}).join("")+"</table>"}).join("")}).join("");
-  if(p.decoplan&&p.decoplan.length)o+="<h3>6. Decoplan reference</h3><table><tr><th>Job</th><th>Position</th><th>Part (Face)</th><th>Method</th><th>Pads</th><th>Color</th></tr>"+p.decoplan.map(function(rw){return "<tr>"+rw.map(function(v){return "<td>"+h(v)+"</td>"}).join("")+"</tr>"}).join("")+"</table>";
+  if(p.decoplan&&p.decoplan.length)o+="<h3>6. Part Spec reference</h3><table><tr><th>Job</th><th>Position</th><th>Part (Face)</th><th>Method</th><th>Pads</th><th>Color</th></tr>"+p.decoplan.map(function(rw){return "<tr>"+rw.map(function(v){return "<td>"+h(v)+"</td>"}).join("")+"</tr>"}).join("")+"</table>";
   if(p.pa)o+="<h3>"+(D.mode=="full"?"7":"4")+". Schedule fishbone (PA-based)</h3>"+fishSvg(p,h);
   o+="</div>"});
  return o+"</div></body></html>"}
@@ -1557,7 +1558,7 @@ function drawProjEdit(){openModal("<h2>Edit Project &amp; Part <button class=\"b
  +"<div class=field><label>Project name</label><input type=text id=pe_name value=\""+esc(pe.name)+"\"></div>"
  +"<div class=gh>PA date &amp; milestones</div><div class=sub style=\"margin-bottom:8px\">Plan dates are derived from PA: Tooling Readiness PA-20 · EP Trial PA-14 · Original Ink PA+1 · Pilot 20K PA+2 · PP3K PA+7 · Release PA+10. EP/Pilot 20K/PP3K actuals come from the first trial of that stage; Release actual comes from the release data. Original Ink actual = Received Date of “Paint / Ink” in Readiness (Pilot 20K stage). Tooling Readiness actual = latest Copy Date in the First Set Tools Readiness tables (EP stage).</div>"
  +"<div class=fg><div class=field><label>PA date</label><input type=date id=pe_pa value=\""+esc(pe.pa)+"\"></div><div class=field><label>Tooling readiness (actual date – used only if Readiness has no tool Copy Date)</label><input type=date id=pe_tool value=\""+esc(pe.tool)+"\"></div><div class=field><label>Original ink (actual date – used only if Readiness has no Paint / Ink date)</label><input type=date id=pe_ink value=\""+esc(pe.ink)+"\"></div><div class=field><label>Lab test plan (days after PA, default 4)</label><input type=number id=pe_lab placeholder=4 value=\""+esc(pe.lab)+"\"></div><div class=field><label>ACC Part plan (days after PA, default 6)</label><input type=number id=pe_acc placeholder=6 value=\""+esc(pe.acc)+"\"></div></div>"
- +"<div class=gh>Parts</div><div class=sub style=\"margin-bottom:8px\">Renaming a part or project also updates saved trial data, Decoplan, and lab results.</div>"
+ +"<div class=gh>Parts</div><div class=sub style=\"margin-bottom:8px\">Renaming a part or project also updates saved trial data, Part Spec, and lab results.</div>"
  +pe.parts.map(function(x,i){return "<div class=fbar style=\"margin-bottom:6px\"><input type=text class=pe_p data-i=\""+i+"\" value=\""+esc(x.n)+"\"><button type=button class=\"btn danger small\" data-pedel=\""+i+"\">✕</button></div>"}).join("")
  +"<button type=button class=\"btn ghost small\" id=pe_add>＋ Add part</button>"
  +"<div style=\"margin-top:16px\"><button class=btn id=pe_save type=button>Save changes</button> <button class=\"btn ghost\" id=pe_cancel type=button>Cancel</button> <span id=pe_msg class=sub></span></div>")}
@@ -1587,16 +1588,16 @@ $("mbody").addEventListener("click",function(e){var t=e.target;if(!t.id&&!(t.dat
  else if(t.id=="sql_x")closeModal();
  else if(t.id=="sql_c"){var ta=$("sql_t");ta.select();try{navigator.clipboard.writeText(DEL_SQL).then(function(){$("sql_m").textContent="Copied ✓"},function(){document.execCommand("copy");$("sql_m").textContent="Copied ✓"})}catch(x){document.execCommand("copy");$("sql_m").textContent="Copied ✓"}}});
 
-/* ---------- Edit Decoplan ---------- */
+/* ---------- Edit Part Spec ---------- */
 function syncDe(){document.querySelectorAll(".de_i").forEach(function(i){de.rows[+i.dataset.r][+i.dataset.c]=i.value})}
 function openDecoEdit(name){de={name:name,rows:planOf(name).map(function(x){return [x.job,x.pos,x.part,x.method,x.proc,x.color]})};drawDeco()}
 function drawDeco(){var H=["Job","Position","Part (Face)","Method","Pads","Color"];
- openModal("<h2>Edit Decoplan – "+esc(de.name)+" <button class=\"btn ghost small\" id=de_x type=button>Close</button></h2><div class=sub style=\"margin-bottom:10px\">Edit, add, or delete the imported reference rows. A later import updates rows with the same position instead of overwriting everything.</div>"
+ openModal("<h2>Edit Part Spec – "+esc(de.name)+" <button class=\"btn ghost small\" id=de_x type=button>Close</button></h2><div class=sub style=\"margin-bottom:10px\">Edit, add, or delete the imported reference rows. A later import updates rows with the same position instead of overwriting everything.</div>"
  +"<div class=\"ov stk\"><table><tr>"+H.map(function(h){return "<th>"+h+"</th>"}).join("")+"<th></th></tr>"
  +de.rows.map(function(r,i){return "<tr>"+[0,1,2,3,4,5].map(function(c){var a=" class=\"de_i si\" data-r=\""+i+"\" data-c=\""+c+"\"";return "<td data-l=\""+H[c]+"\">"+(c==3?"<select"+a+">"+selOpts(["Printing","Die Cut","Card Matcher","Folding Glue"],r[3])+"</select>":"<input type=text"+a+" value=\""+esc(r[c])+"\">")+"</td>"}).join("")+"<td><button type=button class=chip data-dedel=\""+i+"\">✕</button></td></tr>"}).join("")+"</table></div>"
  +(de.rows.length?"":"<div class=sub>No rows yet.</div>")
  +"<div style=\"margin-top:10px\"><button type=button class=\"btn ghost small\" id=de_add>＋ Row</button></div>"
- +"<div style=\"margin-top:16px\"><button class=btn id=de_save type=button>Save Decoplan</button> <button class=\"btn ghost\" id=de_cancel type=button>Cancel</button> <span id=de_msg class=sub></span></div>");
+ +"<div style=\"margin-top:16px\"><button class=btn id=de_save type=button>Save Part Spec</button> <button class=\"btn ghost\" id=de_cancel type=button>Cancel</button> <span id=de_msg class=sub></span></div>");
  $("mbody").style.maxWidth="1100px"}
 async function saveDeco(){syncDe();var rows=de.rows.map(function(r){return r.map(function(x){return String(x).trim()})}).filter(function(r){return r.some(Boolean)}),msg=$("de_msg");
  if(rows.some(function(r){return !r[2]})){msg.textContent="The Part column is required in every row.";return}
@@ -1605,17 +1606,17 @@ async function saveDeco(){syncDe();var rows=de.rows.map(function(r){return r.map
   var ex=projs.filter(function(p){return p.name==de.name})[0];
   if(ex){var np=ex.parts.slice(),nc=JSON.parse(JSON.stringify(ex.co||{}));rows.forEach(function(r){var pn=en(r[2]),cn=en(r[5]);if(pn&&np.indexOf(pn)<0)np.push(pn);if(pn&&cn){nc[pn]=nc[pn]||[];if(nc[pn].indexOf(cn)<0)nc[pn].push(cn)}});
    if(np.length!=ex.parts.length||JSON.stringify(nc)!=JSON.stringify(ex.co||{}))await api("PATCH","projects",{parts:np,colors:nc},"?id=eq."+ex.id)}
-  last.p=last.s="";await loadP();await loadS();render();toast("Decoplan saved ✓");closeModal();de=null}
+  last.p=last.s="";await loadP();await loadS();render();toast("Part Spec saved ✓");closeModal();de=null}
  catch(e){msg.textContent="Failed: "+String(e.message||e).slice(0,140);b.disabled=false}}
 
 /* ---------- Project list buttons / PA line / delete ---------- */
 var _renderProj=renderProj;renderProj=function(){_renderProj();var els=document.querySelectorAll("#plist .hot-row");
  projs.forEach(function(p,i){var el=els[i];if(!el)return;var pa=paOf(p.name),subs=el.querySelectorAll(".sub"),last=subs[subs.length-1];
   if(last)last.insertAdjacentHTML("afterend","<div class=sub>PA date: "+(pa.pa?fd(pa.pa):"not set")+"</div>");
-  el.insertAdjacentHTML("beforeend","<div style=\"margin-top:8px\"><button type=button class=\"btn ghost small\" data-pedit=\""+esc(p.name)+"\">✎ Edit project &amp; part</button> <button type=button class=\"btn ghost small\" data-dedit=\""+esc(p.name)+"\">✎ Edit Decoplan</button> <button type=button class=\"btn danger small\" data-ddel=\""+esc(p.name)+"\">🗑 Delete Decoplan</button> <button type=button class=\"btn danger small\" data-pdel=\""+esc(p.name)+"\">🗑 Delete Project</button></div>")})};
+  el.insertAdjacentHTML("beforeend","<div style=\"margin-top:8px\"><button type=button class=\"btn ghost small\" data-pedit=\""+esc(p.name)+"\">✎ Edit project &amp; part</button> <button type=button class=\"btn ghost small\" data-dedit=\""+esc(p.name)+"\">✎ Edit Part Spec</button> <button type=button class=\"btn danger small\" data-ddel=\""+esc(p.name)+"\">🗑 Delete Part Spec</button> <button type=button class=\"btn danger small\" data-pdel=\""+esc(p.name)+"\">🗑 Delete Project</button></div>")})};
 var _rpc=renderPlanCmp;renderPlanCmp=function(){_rpc();var t=document.querySelector("#dplan table");if(!t)return;
  Array.from(t.rows).forEach(function(r,i){r.insertAdjacentHTML("beforeend",i==0?"<th></th>":"<td data-l=\"\"><button type=button class=\"btn ghost small\" data-dedit=\""+esc(r.cells[0].textContent)+"\">✎ Edit</button></td>")})};
-async function delDeco(name){await api("POST","sections",[{project:name,stage:"ALL",section:"decoplan",rows:[],ts:Date.now()}],"?on_conflict=project,stage,section","resolution=merge-duplicates,return=minimal");last.s="";await loadS();render();renderProj();toast("Decoplan of "+name+" deleted")}
+async function delDeco(name){await api("POST","sections",[{project:name,stage:"ALL",section:"decoplan",rows:[],ts:Date.now()}],"?on_conflict=project,stage,section","resolution=merge-duplicates,return=minimal");last.s="";await loadS();render();renderProj();toast("Part Spec of "+name+" deleted")}
 async function sbDel(t,q){var r=await fetch(SB+"/rest/v1/"+t+q,{method:"DELETE",headers:{apikey:KEY,Prefer:"return=representation"}});if(!r.ok)throw new Error(await r.text());return (await r.json()).length}
 var DEL_SQL="create policy \"anon delete projects\" on public.projects for delete to anon using (true);\ncreate policy \"anon delete trials\" on public.trials for delete to anon using (true);\ncreate policy \"anon delete sections\" on public.sections for delete to anon using (true);";
 function showDelHelp(){openModal("<h2>Delete is not allowed by Supabase yet <button class=\"btn ghost small\" id=sql_x type=button>Close</button></h2><div class=sub style=\"margin-bottom:10px\">Supabase refused the delete (no DELETE policy), so nothing was removed and your data is intact. Run this SQL once in Supabase → SQL Editor, then try the delete again:</div><textarea id=sql_t readonly rows=5 style=\"font-family:monospace;font-size:12px!important\">"+esc(DEL_SQL)+"</textarea><div style=\"margin-top:10px\"><button class=btn type=button id=sql_c>Copy SQL</button> <span id=sql_m class=sub></span></div>")}
@@ -1628,7 +1629,7 @@ async function delProject(name){var E=encodeURIComponent,p=projs.filter(function
  catch(err){toast("Delete failed: "+String(err.message||err).slice(0,120))}}
 document.addEventListener("click",function(e){var t=e.target;if(!t.dataset)return;
  if(t.dataset.pedit)openProjEdit(t.dataset.pedit);if(t.dataset.dedit)openDecoEdit(t.dataset.dedit);
- if(t.dataset.ddel){var n=t.dataset.ddel;sure(t,"Sure? Delete Decoplan",function(){delDeco(n)})}
+ if(t.dataset.ddel){var n=t.dataset.ddel;sure(t,"Sure? Delete Part Spec",function(){delDeco(n)})}
  if(t.dataset.pdel){var n2=t.dataset.pdel,c=rows.filter(function(x){return x.project==n2}).length;sure(t,"Sure? Delete project"+(c?" + "+c+" trials":""),function(){delProject(n2)})}});
 /* new project form: PA date */
 $("pn").parentNode.insertAdjacentHTML("afterend","<div class=field><label>PA date (reference for all milestones)</label><input type=date id=pn_pa></div>");
@@ -1659,7 +1660,7 @@ async function importPlan(list){var by={},msg=[];last.s="";await loadS();list.fo
   var old=planOf(name).map(function(x){return [x.job,x.pos,x.part,x.method,x.proc,x.color]}),mg=mergePlan(old,L);
   await api("POST","sections",[{project:name,stage:"ALL",section:"decoplan",rows:mg.rows,ts:Date.now()}],"?on_conflict=project,stage,section","resolution=merge-duplicates,return=minimal");
   msg.push(name+": "+mg.st.add+" new, "+mg.st.upd+" updated, "+mg.st.same+" unchanged")}
- last.p="";last.s="";await loadP();await loadS();return "Decoplan import → "+msg.join(" · ")}
+ last.p="";last.s="";await loadP();await loadS();return "Part Spec import → "+msg.join(" · ")}
 async function applyImport(trials,scans){var nt=0,nu=0,ns=0,nsu=0,np=0,pm={};last.s="";await loadS();
  (trials||[]).forEach(function(x){pm[x.project]=pm[x.project]||[];if(x.pos&&pm[x.project].indexOf(x.pos)<0)pm[x.project].push(x.pos)});
  scans.forEach(function(s){pm[s.project]=pm[s.project]||[];s.parts.forEach(function(p){if(pm[s.project].indexOf(p)<0)pm[s.project].push(p)})});
@@ -1839,11 +1840,11 @@ $("rd_x").onclick=async function(){var b=$("rd_x"),lbl=b.textContent,sel=pickSel
  if(!sm.length)return toast("No readiness data for the selected projects");
  b.disabled=true;b.textContent="Preparing…";
  try{var wb=new ExcelJS.Workbook(),ws=wb.addWorksheet("Readiness Summary",{views:[{showGridLines:false}]});widths(ws,[2.6,5,18,12,16,20,12,14,34,50]);
-  put(ws,1,2,10,"Decoration Completeness & Tools Readiness – Summary",{b:true,sz:13,fill:BLUE});
+  put(ws,1,2,10,"Tools Readiness – Summary",{b:true,sz:13,fill:BLUE});
   ["No","Project","Stage","Part","Completeness (received / total)","Spray tools","Folding Glue tools","Status","Not received yet"].forEach(function(h,i){put(ws,3,2+i,2+i,h,{b:true,bd:true,fill:GREY,h:"center"})});
   sm.forEach(function(o,i){[i+1,o.project,o.stage,o.part||"All parts",o.compGot+" / "+o.compTotal,o.spray,o.pad,o.status||"-",o.missing.join(", ")||"-"].forEach(function(a,j){put(ws,4+i,2+j,2+j,a,{bd:true,h:j==0||(j>=2&&j<=6)?"center":"left"})})});
   var d=wb.addWorksheet("Readiness Details",{views:[{showGridLines:false}]});widths(d,[2.6,5,18,12,16,30,30,16,14,8,16,30]);
-  put(d,1,2,12,"Decoration Completeness & Tools Readiness – Details",{b:true,sz:13,fill:BLUE});
+  put(d,1,2,12,"Tools Readiness – Details",{b:true,sz:13,fill:BLUE});
   ["No","Project","Stage","Part","Section","Item / Tool / Method","Position","Date","Qty","Status","Remark"].forEach(function(h,i){put(d,3,2+i,2+i,h,{b:true,bd:true,fill:GREY,h:"center"})});
   var r=4,k=1;names.forEach(function(n){STAGES.forEach(function(st){rdParts(n).forEach(function(pt){Object.keys(SEC).forEach(function(key){secRows(n,st,key,pt).filter(function(rw){return key=="completeness"?rw.slice(1).some(Boolean):rdHas(rw)}).forEach(function(rw){
    var v=key=="completeness"?[rw[0],"",rw[1],rw[2],rw[3],rw[4]]:[rw[0],rw[1],rw[2],rw[3],rw[4],rw[5]];
@@ -1960,7 +1961,7 @@ function rLab(force){var p=$("lp").value,s=$("ls").value,pt=$("lpt")?$("lpt").va
  if(force||key!=workKey){workKey=key;work={};Object.keys(SEC).forEach(function(k){work[k]=secRows(p,s,k,pt)});var dx=secs.filter(function(y){return y.project==p&&y.stage==s&&y.section=="lab_docs"})[0];workDocs=dx?dx.rows.map(function(r){return r[0]}):[]}
  rLabDocs();
  $("labBox").innerHTML="<div class=sub style=\"margin-bottom:10px\">"+(pt?"Updating readiness for part <b>"+esc(pt)+"</b> only.":"Updating readiness for the <b>whole project</b> (all parts). Pick a part above to record readiness per part.")+"</div>"
- +Object.keys(SEC).map(function(k){var S=SEC[k];return "<div class=gh>"+S.t+"</div><div class=\"ov stk\"><table><tr><th>No</th>"+S.c.map(function(c){return "<th>"+c+"</th>"}).join("")+"<th></th></tr>"+work[k].map(function(r,i){return "<tr><td data-l=No>"+(i+1)+"</td>"+r.map(function(v,j){return "<td data-l=\""+S.c[j]+"\"><input type=text class=si"+(S.c[j]=="Result"?" list=resl":"")+" data-k=\""+k+"\" data-i=\""+i+"\" data-j=\""+j+"\" value=\""+esc(v)+"\"></td>"}).join("")+"<td><button type=button class=chip data-del=\""+k+"|"+i+"\">✕</button></td></tr>"}).join("")+"</table></div><button type=button class=\"btn ghost small\" data-add=\""+k+"\">＋ Row</button>"}).join("")}
+ +["pad_tools"].map(function(k){var S=SEC[k];return "<div class=gh>"+S.t+"</div><div class=\"ov stk\"><table><tr><th>No</th>"+S.c.map(function(c){return "<th>"+c+"</th>"}).join("")+"<th></th></tr>"+work[k].map(function(r,i){return "<tr><td data-l=No>"+(i+1)+"</td>"+r.map(function(v,j){return "<td data-l=\""+S.c[j]+"\"><input type=text class=si"+(S.c[j]=="Result"?" list=resl":"")+" data-k=\""+k+"\" data-i=\""+i+"\" data-j=\""+j+"\" value=\""+esc(v)+"\"></td>"}).join("")+"<td><button type=button class=chip data-del=\""+k+"|"+i+"\">✕</button></td></tr>"}).join("")+"</table></div><button type=button class=\"btn ghost small\" data-add=\""+k+"\">＋ Row</button>"}).join("")}
 $("ls").parentNode.insertAdjacentHTML("afterend","<div class=field><label>Part</label><select id=lpt></select></div>");
 function lptFill(){var p=projs.filter(function(x){return x.name==$("lp").value})[0],c=$("lpt").value,l=p?p.parts:[];
  $("lpt").innerHTML="<option value=\"\">All parts (whole project)</option>"+l.map(function(x){return "<option value=\""+esc(x)+"\">"+esc(x)+"</option>"}).join("");$("lpt").value=l.indexOf(c)>=0?c:""}
@@ -1973,7 +1974,7 @@ lptFill();
 
 /* ===================== DASHBOARD: NOTIFICATIONS + TIMELINE ===================== */
 function lastUpd(n){var best=0,what="";rows.forEach(function(x){if(x.project==n&&(x.ts||0)>best){best=x.ts;what="trial"}});
- secs.forEach(function(y){var t=Number(y.ts)||0;if(y.project==n&&t>best){best=t;what=y.section=="lab_results"?"lab result":y.section=="prod_limit"?"fixture dan JIG OK":y.section=="decoplan"?"Decoplan":y.section=="pa_plan"?"PA date":"readiness"}});return {t:best,what:what}}
+ secs.forEach(function(y){var t=Number(y.ts)||0;if(y.project==n&&t>best){best=t;what=y.section=="lab_results"?"lab result":y.section=="prod_limit"?"fixture dan JIG OK":y.section=="decoplan"?"Part Spec":y.section=="pa_plan"?"PA date":"readiness"}});return {t:best,what:what}}
 function notifs(names){var today=iso(Date.now()),out=[],STN={ep:"EP",fep:"Pilot 20K",pp2k:"PP3K"};
  names.forEach(function(n){var p=projs.filter(function(x){return x.name==n})[0];if(!p||p.rs=="Released")return;
   var lu=lastUpd(n),ld=lu.t?iso(lu.t):"";
@@ -2073,7 +2074,7 @@ function planSync(fromPart){var pn=$("proj").value,ps=$("pos").value,pl=planOf(p
  if(!pl.length){box.innerHTML="";return}
  if(fromPart){var ms=Array.from(new Set(pl.map(function(x){return x.method})));if(ms.length==1&&PAR[ms[0]]&&$("method").value!=ms[0]){$("method").value=ms[0];setMethod();suggestNo()}}
  var pt=$("paint").value.trim().toLowerCase(),mt=pl.filter(function(x){return en(x.color).toLowerCase()==pt})[0]||(pl.length==1?pl[0]:null);
- box.innerHTML="Acuan Decoplan: "+pl.map(function(x){return "<span class=chip style=\""+(mt===x?"background:var(--green-soft);color:#1f9d63":"")+"\">J"+esc(x.job)+" · "+esc(en(x.pos))+" · "+esc(x.method)+(x.method=="__pad"&&x.proc?" · Tampo "+esc(x.proc)+"×":"")+" · "+esc(en(x.color))+"</span>"}).join("");
+ box.innerHTML="Acuan Part Spec: "+pl.map(function(x){return "<span class=chip style=\""+(mt===x?"background:var(--green-soft);color:#1f9d63":"")+"\">J"+esc(x.job)+" · "+esc(en(x.pos))+" · "+esc(x.method)+(x.method=="__pad"&&x.proc?" · Tampo "+esc(x.proc)+"×":"")+" · "+esc(en(x.color))+"</span>"}).join("");
  if(mt&&$("method").value=="Folding Glue"&&mt.proc){var tf=document.querySelector("#params [data-k=\"Number of pads (times)\"]");if(tf&&!tf.value)tf.value=mt.proc}}
 setMethod();setPaint();
 
