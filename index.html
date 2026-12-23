@@ -12,8 +12,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{border-bottom:1px
 .r{color:#d63b52;font-weight:800}.ok{color:#248a5c;font-weight:800}[hidden]{display:none}
 </style></head><body><main>
 <h1>Panel Trial – Paper Packaging</h1>
-<div class="p" id="login"><h2>Login</h2><div class="g"><label>Email<input id="em" type="email"></label><label>Password<input id="pw" type="password"></label></div><button id="go">Masuk</button></div>
-<div id="app" hidden><div id="stat" style="font-size:12px"></div><nav><button data-t="in" class="on">Input Inspeksi</button><button data-t="sum">Summary PP3K</button><button data-t="rel">Release Meeting</button></nav>
+<div id="app"><div id="stat" style="font-size:12px"></div><nav><button data-t="in" class="on">Input Inspeksi</button><button data-t="sum">Summary PP3K</button><button data-t="rel">Release Meeting</button></nav>
 <section id="in"><div class="p"><h2>Inspeksi baru</h2><div class="g">
 <label>Item code<input id="item"></label><label>Part<select id="part"><option>Giftbox</option><option>Puzzle</option><option>Instruction Sheet</option><option>Lainnya</option></select></label>
 <label>Tahap<select id="stage"><option>PP3K</option><option>PP2K</option><option>FEP</option></select></label><label>Jenis cek<select id="chk"><option>QC</option><option>OQC</option></select></label>
@@ -28,24 +27,23 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{border-bottom:1px
 <label>Saran / action (satu per baris)<textarea data-m="act" rows="6"></textarea></label>
 <label>Keputusan release<select data-m="dec"><option>Belum diputuskan</option><option>Release</option><option>Release bersyarat</option><option>Hold / pilot ulang</option></select></label>
 <button id="sug">Isi saran dari top reject</button><button id="ppt">Download PPT Release Meeting</button></div>
-<div class="p"><button id="bk">Backup data</button><label>Restore backup<input id="rs" type="file" accept=".json"></label><button id="out">Logout</button></div></section>
+<div class="p"><button id="bk">Backup data</button><label>Restore backup<input id="rs" type="file" accept=".json"></label></div></section>
 </div></main><script>
 const TYPES=["Peel off","Dirty","Scratch","Sobek","Wrinkle","Black dot","Dent mark","Sink mark","Fold mark","Line mark","Poor cutting","Underpart","Overpart","Missing puzzle","Double puzzle","Small part / foreign object","Hair"];
 const SUG={"Peel off":"Metode folding berlawanan arah dengan arah potong die cut","Small part / foreign object":"Bersihkan dengan air gun; pastikan potongan kecil terbuang saat shaking","Hair":"Bersihkan dengan air gun dan cek kebersihan area kerja"};
 const $=i=>document.getElementById(i),esc=s=>String(s??"").replace(/[&<>"]/g,c=>"&#"+c.charCodeAt(0)+";"),SB="https://kjlrocdpssactuniieln.supabase.co",KEY="sb_publishable_nRVKv-JFQCoLMD767w_csA_XBaC-nAJ";
-let D={rows:[],m:{}},photo="",ses=null,timer,poll,dirty=false;
+let D={rows:[],m:{}},photo="",timer,dirty=false;
 const stat=t=>$("stat").textContent=t;
-async function auth(type,body){const r=await fetch(SB+"/auth/v1/token?grant_type="+type,{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json"},body:JSON.stringify(body)}),j=await r.json();if(!r.ok)throw new Error(j.error_description||j.msg||"Login gagal");ses={...j,exp:Date.now()+(j.expires_in-60)*1000}}
-async function api(method,path,body,prefer){if(Date.now()>ses.exp)await auth("refresh_token",{refresh_token:ses.refresh_token});
-const r=await fetch(SB+"/rest/v1/"+path,{method,headers:{apikey:KEY,Authorization:"Bearer "+ses.access_token,"Content-Type":"application/json",Prefer:prefer||"return=minimal"},body:body&&JSON.stringify(body)});
+async function api(method,path,body,prefer){
+const r=await fetch(SB+"/rest/v1/"+path,{method,headers:{apikey:KEY,"Content-Type":"application/json",Prefer:prefer||"return=minimal"},body:body&&JSON.stringify(body)});
 if(!r.ok)throw new Error(await r.text());return method=="GET"?r.json():null}
 const upsert=(t,b)=>api("POST",t,b,"resolution=merge-duplicates,return=minimal");
 const fail=e=>{stat("Gagal: "+e.message.slice(0,200));alert("Gagal terhubung ke database: "+e.message.slice(0,200))};
 async function sync(){const[a,m]=await Promise.all([api("GET","paper_trials?select=id,data&order=created_at.asc"),api("GET","paper_meta?select=data&id=eq.1")]);
 D.rows=a.map(x=>({...x.data,id:x.id}));draw();if(!dirty&&!$("rel").contains(document.activeElement)){D.m=m[0]?.data||{};load()}stat("Tersambung. Update: "+new Date().toLocaleTimeString())}
 const save=()=>{dirty=true;clearTimeout(timer);timer=setTimeout(()=>upsert("paper_meta",{id:1,data:D.m}).then(()=>{dirty=false;stat("Data meeting tersimpan")}).catch(fail),800)};
-$("go").onclick=async()=>{try{await auth("password",{email:$("em").value,password:$("pw").value});await sync();$("pw").value="";$("login").hidden=true;$("app").hidden=false;poll=setInterval(()=>sync().catch(e=>stat("Gagal update: "+e.message.slice(0,100))),20000)}catch(e){alert(e.message.slice(0,200))}};
-$("out").onclick=()=>location.reload();
+const refresh=()=>sync().catch(e=>stat("Gagal terhubung: "+e.message.slice(0,150)));
+refresh();setInterval(refresh,20000);
 function addRow(){const d=document.createElement("div");d.className="g";d.style.marginBottom="6px";
 d.innerHTML=`<select>${TYPES.map(t=>`<option>${t}</option>`).join("")}</select><select><option>Major</option><option>Minor</option><option>Critical</option></select><input type="number" min="1" placeholder="Qty">`;$("defs").append(d)}
 $("add").onclick=addRow;addRow();
@@ -62,10 +60,9 @@ const HEAD=["Tanggal","Item","Part","Tahap","Cek","Sample","Critical","Major","M
 const line=r=>{const c=calc(r);return[r.date,r.item,r.part,r.stage,r.chk,r.n,c.cr,c.ma,c.mi,c.rate,c.res]};
 const pp=()=>D.rows.filter(r=>r.stage=="PP3K");
 function top(){const o={};pp().forEach(r=>r.defs.forEach(d=>o[d.t]=(o[d.t]||0)+d.q));return Object.entries(o).sort((a,b)=>b[1]-a[1])}
-function draw(){$("tbl").innerHTML=pp().length?`<table><tr>${HEAD.map(h=>`<th>${h}</th>`).join("")}<th></th></tr>${D.rows.map((r,i)=>r.stage!="PP3K"?"":`<tr>${line(r).map(v=>`<td class="${v=="REJECT"?"r":v=="ACCEPT"?"ok":""}">${esc(v)}</td>`).join("")}<td><button data-del="${i}">×</button></td></tr>`).join("")}</table>`:"Belum ada data PP3K.";
+function draw(){$("tbl").innerHTML=pp().length?`<table><tr>${HEAD.map(h=>`<th>${h}</th>`).join("")}</tr>${D.rows.map((r,i)=>r.stage!="PP3K"?"":`<tr>${line(r).map(v=>`<td class="${v=="REJECT"?"r":v=="ACCEPT"?"ok":""}">${esc(v)}</td>`).join("")}</tr>`).join("")}</table>`:"Belum ada data PP3K.";
 $("top").innerHTML=top().length?`<table>${top().map(x=>`<tr><td>${esc(x[0])}</td><td>${x[1]} defect</td></tr>`).join("")}</table>`:"Belum ada data."}
-document.onclick=e=>{const b=e.target;if(b.dataset.t){["in","sum","rel"].forEach(i=>$(i).hidden=i!=b.dataset.t);document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x==b))}
-if(b.dataset.del&&confirm("Hapus inspeksi ini?")){api("DELETE","paper_trials?id=eq."+D.rows[b.dataset.del].id).then(sync).catch(fail)}};
+document.onclick=e=>{const b=e.target;if(b.dataset.t){["in","sum","rel"].forEach(i=>$(i).hidden=i!=b.dataset.t);document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x==b))}};
 const fields=()=>document.querySelectorAll("[data-m]"),load=()=>fields().forEach(f=>f.value=D.m[f.dataset.m]||f.options?.[0].value||"");
 fields().forEach(f=>f.oninput=()=>{D.m[f.dataset.m]=f.value;save()});
 $("sug").onclick=()=>{const a=top().slice(0,3).map(([t])=>t+": "+(SUG[t]||"(isi action)")).join("\n");if(a&&(!D.m.act||confirm("Ganti saran yang ada?"))){D.m.act=a;save();load()}};
@@ -84,7 +81,7 @@ P.writeFile({fileName:"Release_Meeting_"+(m.project||"PP3K").replace(/[^\w-]+/g,
 $("bk").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(D)],{type:"application/json"}));a.download="backup_paper_trial.json";a.click()};
 $("rs").onchange=async e=>{try{const x=JSON.parse(await e.target.files[0].text());if(!Array.isArray(x.rows))throw new Error("File backup tidak valid");
 if(!confirm("Tambahkan "+x.rows.length+" inspeksi dari backup ke database?"))return;
-for(const{id,...data}of x.rows)await upsert("paper_trials",{id:id||crypto.randomUUID(),data});
+for(const{id,...data}of x.rows)await api("POST","paper_trials",{id:id||crypto.randomUUID(),data},"resolution=ignore-duplicates,return=minimal");
 if(x.m&&confirm("Timpa juga data meeting?")){D.m=x.m;await upsert("paper_meta",{id:1,data:x.m})}await sync()}catch(err){fail(err)}e.target.value=""};
 load();draw();
 </script></body></html>
